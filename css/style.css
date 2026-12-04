@@ -2140,13 +2140,19 @@ h3 {
     background: linear-gradient(90deg, rgba(201, 58, 14, .92) 0%, rgba(240, 78, 27, .55) 42%, rgba(10, 35, 66, .1) 100%);
   }
 
+  /* O texto assenta no fundo, mas nunca sobe para dentro do cabeçalho:
+     o topo do bloco fica sempre abaixo da barra. */
   .copy {
     position: absolute;
     z-index: 2;
     left: var(--g);
+    top: calc(var(--hh) + clamp(1.5rem, 6vh, 4rem));
     bottom: 170px;
     max-width: 640px;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
   }
 
   .hero-bar {
@@ -2259,6 +2265,21 @@ h3 {
   }
 }
 
+/* computador com pouca altura: texto um pouco mais compacto para caber abaixo do cabeçalho */
+@media (min-width: 900px) and (max-height: 860px) {
+  .copy {
+    bottom: 140px;
+  }
+
+  .copy h1 {
+    font-size: clamp(2.2rem, 5.2vh, 3.8rem);
+  }
+
+  .copy .actions {
+    margin-top: 1rem;
+  }
+}
+
 /* tablet e ecrãs grandes */
 @media (min-width: 1200px) {
   .hero {
@@ -2299,4 +2320,4 @@ h3 {
   .glow {
     display: none;
   }
-} 
+}
